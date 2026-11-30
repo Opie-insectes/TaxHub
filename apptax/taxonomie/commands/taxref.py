@@ -27,6 +27,7 @@ from .taxref_v15_v16 import (
 )
 from .taxref_v18 import import_v18, import_bdc_v18
 from .migrate_taxref.test_commands_migrate import test_migrate_taxref
+from .thumbnails import regenerate_thumbnails
 
 from apptax.taxonomie.models import Taxref
 from apptax.taxonomie.repositories import TaxrefInfoRepository
@@ -236,5 +237,6 @@ taxref.add_command(enable_bdc_statut_text)
 taxref.add_command(import_inpn_media)
 taxref.add_command(import_wikidata_media)
 taxref.add_command(import_gbif_media)
+taxref.add_command(regenerate_thumbnails)
 
 taxref.add_command(migrate_to_v18)
