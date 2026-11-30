@@ -488,9 +488,21 @@ class TaxrefView(
         return attributes_val
 
     def render(self, template, **kwargs):
-        if template == "admin/list_taxref.html":
+        self.extra_css = []
+        self.extra_js = []
+
+        if template == self.list_template:
             self.extra_js = [
                 url_for(".static", filename="js/taxref_autocomplete.js"),
+            ]
+
+        if template == self.edit_template:
+            self.extra_css = [
+                url_for(".static", filename="trumbowyg.min.css"),
+            ]
+            self.extra_js = [
+                url_for(".static", filename="js/trumbowyg.min.js"),
+                url_for(".static", filename="js/enhance_textarea.js"),
             ]
 
         return super(TaxrefView, self).render(template, **kwargs)
